@@ -11,7 +11,7 @@ jobs:
       - name: assemble
         run: |
           cd ghabiroon-ep01
-          cat p0.bin p1.bin p2.bin p3.bin > GHABIROON_EP01_FILM.mp4
+          cat p0.bin p1.bin p2.bin p3b.bin > GHABIROON_EP01_FILM.mp4
           ls -l GHABIROON_EP01_FILM.mp4
       - name: commit
         run: |
