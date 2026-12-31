@@ -1,8 +1,9 @@
 name: assemble-film
 on:
+  workflow_dispatch:
   push:
     paths:
-      - 'ghabiroon-pilot/part02.mp4'
+      - 'ghabiroon-pilot/f6.bin'
 permissions:
   contents: write
 jobs:
@@ -13,7 +14,7 @@ jobs:
       - name: assemble
         run: |
           cd ghabiroon-pilot
-          cat part00.mp4 part01.mp4 part02.mp4 > GHABIROON_1177BC_FILM.mp4
+          cat f0.bin f1.bin f2.bin f3.bin f4.bin f5.bin f6.bin > GHABIROON_1177BC_FILM.mp4
           ls -l GHABIROON_1177BC_FILM.mp4
       - name: commit
         run: |
