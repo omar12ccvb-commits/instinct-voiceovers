@@ -1,0 +1,21 @@
+name: concat-test
+on:
+  push:
+    paths:
+      - 'chunks-test/**'
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: concat
+        run: cat chunks-test/p0.txt chunks-test/p1.txt > out-test.txt
+      - name: commit
+        run: |
+          git config user.name "concat-bot"
+          git config user.email "concat-bot@users.noreply.github.com"
+          git add out-test.txt
+          git commit -m "Assemble out-test.txt" || exit 0
+          git push
