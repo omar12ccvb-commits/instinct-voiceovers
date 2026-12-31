@@ -1,0 +1,22 @@
+name: assemble-ghabiroon-ep01
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: assemble
+        run: |
+          cd ghabiroon-ep01
+          cat p0.bin p1.bin p2.bin p3.bin > GHABIROON_EP01_FILM.mp4
+          ls -l GHABIROON_EP01_FILM.mp4
+      - name: commit
+        run: |
+          git config user.name "assemble-bot"
+          git config user.email "assemble-bot@users.noreply.github.com"
+          git add ghabiroon-ep01/GHABIROON_EP01_FILM.mp4
+          git commit -m "Assemble Ghabiroon EP01 film" || exit 0
+          git push
